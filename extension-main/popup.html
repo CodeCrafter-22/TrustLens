@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrustLens</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="firebase-config.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <svg width="28" height="28" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="hbg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#6366f1"/><stop offset="100%" style="stop-color:#8b5cf6"/></linearGradient></defs>
+        <circle cx="64" cy="64" r="64" fill="url(#hbg)"/>
+        <circle cx="58" cy="54" r="22" fill="none" stroke="white" stroke-width="7" opacity="0.95"/>
+        <line x1="74" y1="70" x2="92" y2="88" stroke="white" stroke-width="7" stroke-linecap="round" opacity="0.95"/>
+        <path d="M48 54 L55 61 L68 48" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <div class="header-title">TrustLens</div>
+        <div class="header-subtitle">See Through the Reviews</div>
+      </div>
+    </div>
+    <span class="version-badge">v2.0</span>
+  </div>
+
+  <!-- LOGIN VIEW -->
+  <div id="login-view">
+    <div class="login-hero">
+      <svg width="72" height="72" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:16px;">
+        <defs><linearGradient id="lbg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#6366f1"/><stop offset="100%" style="stop-color:#8b5cf6"/></linearGradient></defs>
+        <circle cx="64" cy="64" r="64" fill="url(#lbg)"/>
+        <circle cx="58" cy="54" r="22" fill="none" stroke="white" stroke-width="7" opacity="0.95"/>
+        <line x1="74" y1="70" x2="92" y2="88" stroke="white" stroke-width="7" stroke-linecap="round" opacity="0.95"/>
+        <path d="M48 54 L55 61 L68 48" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h2 class="hero-title">TrustLens</h2>
+      <p class="hero-subtitle">See through fake reviews, track price manipulation, detect return risks — across 30+ platforms</p>
+    </div>
+
+    <button id="google-btn" class="google-btn">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+      Continue with Google
+    </button>
+
+    <div class="feature-pills">
+      <span class="pill">🔍 Fake Review Detection</span>
+      <span class="pill">💰 Price Manipulation</span>
+      <span class="pill">🔄 Return Risk Analysis</span>
+      <span class="pill">🌐 Cross-Platform Lookup</span>
+      <span class="pill">⭐ Save & Compare</span>
+      <span class="pill">🤖 Free AI (Groq/Gemini)</span>
+    </div>
+    <div class="login-note">Works on 30+ shopping platforms worldwide</div>
+  </div>
+
+  <!-- MAIN VIEW -->
+  <div id="main-view" style="display:none;">
+
+    <div class="user-bar">
+      <div class="user-info">
+        <img id="user-avatar" class="user-avatar" src="" alt="avatar">
+        <span id="user-name" class="user-name"></span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button id="options-icon-btn" class="icon-btn" title="Settings">⚙️</button>
+        <button id="logout-btn" class="logout-btn">Logout</button>
+      </div>
+    </div>
+
+    <!-- NOT ON MARKETPLACE -->
+    <div id="no-seller-view" style="display:none;">
+      <div class="no-seller">
+        <svg width="48" height="48" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:12px;opacity:0.4;">
+          <circle cx="58" cy="54" r="28" fill="none" stroke="#6366f1" stroke-width="8"/>
+          <line x1="78" y1="74" x2="102" y2="98" stroke="#6366f1" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+        <div class="no-seller-title">Navigate to a Product</div>
+        <div class="no-seller-subtitle">TrustLens activates on product pages across Amazon, Flipkart, eBay, Walmart and 29 other stores</div>
+        <button id="options-btn" class="options-link-btn">⚙️ Manage Sites & API Keys</button>
+      </div>
+    </div>
+
+    <!-- CURRENT SELLER CARD -->
+    <div id="seller-view" style="display:none;">
+      <div class="section-label">CURRENT PAGE ANALYSIS</div>
+
+      <div id="loading-card" class="loading-card">
+        <div class="spinner"></div>
+        <span>Scanning seller...</span>
+      </div>
+
+      <div id="seller-card" style="display:none;">
+        <div class="seller-header">
+          <div>
+            <div id="current-seller-name" class="seller-name"></div>
+            <div id="current-reviews" class="seller-reviews"></div>
+          </div>
+          <span id="current-grade" class="grade-badge"></span>
+        </div>
+
+        <div class="score-display">
+          <div id="current-score" class="score-number"></div>
+          <div class="score-label">Trust Score</div>
+          <div class="risk-trend-row">
+            <span id="current-risk" class="risk-badge"></span>
+            <span id="current-trend" class="trend-badge"></span>
+          </div>
+        </div>
+
+        <div id="current-verdict" class="verdict-box"></div>
+        <div id="sentiment-status" class="sentiment-status" style="display:none;"></div>
+
+        <!-- PRICE ALERT (shown if price manipulation detected) -->
+        <div id="price-alert" class="price-alert" style="display:none;"></div>
+
+        <!-- RETURN ALERT (shown if frequently returned) -->
+        <div id="return-alert" class="return-alert" style="display:none;"></div>
+
+        <!-- CROSS PLATFORM ALERT (shown if negative signal found) -->
+        <div id="cross-platform-alert" class="cross-platform-alert" style="display:none;"></div>
+
+        <!-- METRICS GRID -->
+        <div class="metrics-grid">
+          <div class="metric-cell"><div class="metric-label">📦 Delivery</div><div id="metric-delivery" class="metric-value"></div></div>
+          <div class="metric-cell"><div class="metric-label">⭐ Rating</div><div id="metric-rating" class="metric-value"></div></div>
+          <div class="metric-cell"><div class="metric-label">🔄 Returns</div><div id="metric-returns" class="metric-value"></div></div>
+          <div class="metric-cell"><div class="metric-label">⚡ Response</div><div id="metric-response" class="metric-value"></div></div>
+          <div class="metric-cell"><div class="metric-label">📅 Active</div><div id="metric-active" class="metric-value"></div></div>
+          <div class="metric-cell"><div class="metric-label">🛡️ Stability</div><div id="metric-stability" class="metric-value"></div></div>
+        </div>
+
+        <!-- PRICE DISPLAY (compact in popup) -->
+        <div id="price-row" class="price-row" style="display:none;"></div>
+
+        <!-- FAKE REVIEW WARNING -->
+        <div id="fake-warning" class="fake-warning" style="display:none;"></div>
+
+        <!-- DATA QUALITY NOTE -->
+        <div id="data-quality-note" class="data-quality-note" style="display:none;"></div>
+
+        <!-- ACTIONS -->
+        <!-- Save button triggers Google Sign-In if not logged in -->
+        <button id="save-btn" class="save-btn">⭐ Save for Comparison</button>
+        <button id="dashboard-btn" class="dashboard-btn">📊 Open Full Dashboard</button>
+        <button id="api-config-btn" class="api-config-btn" style="display:none;">🤖 Configure Free AI Analysis</button>
+      </div>
+    </div>
+
+    <!-- SAVED SELLERS -->
+    <div id="saved-section" class="saved-section">
+      <div class="saved-header">
+        <span>⭐ Saved for Comparison</span>
+        <span id="saved-count-badge" class="count-badge">0</span>
+      </div>
+      <div id="saved-list" class="saved-list">
+        <div class="empty-state">
+          <div class="empty-icon">📋</div>
+          <div>Save sellers while browsing to compare</div>
+        </div>
+      </div>
+      <button id="compare-all-btn" class="compare-all-btn" style="display:none;">Compare All in Dashboard →</button>
+    </div>
+
+    <div id="comparison-modal" style="display:none;"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

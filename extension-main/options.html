@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TrustLens Settings</title>
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:#0f172a; color:#e2e8f0; font-family:-apple-system,system-ui,sans-serif; font-size:13px; min-height:100vh; }
+    .page { max-width:640px; margin:0 auto; padding:24px 20px; }
+    .page-header { display:flex; align-items:center; gap:12px; margin-bottom:28px; padding-bottom:16px; border-bottom:1px solid #1e293b; }
+    .page-title { font-size:20px; font-weight:800; color:#f1f5f9; }
+    .page-subtitle { font-size:12px; color:#64748b; }
+    .section { background:#1e293b; border-radius:14px; padding:20px; margin-bottom:20px; border:1px solid #334155; }
+    .section-title { font-size:14px; font-weight:700; color:#f1f5f9; margin-bottom:4px; }
+    .section-subtitle { font-size:11px; color:#64748b; margin-bottom:16px; }
+    .note-box { background:#6366f115; border:1px solid #6366f130; border-radius:8px; padding:12px; margin-bottom:16px; font-size:12px; color:#a5b4fc; line-height:1.5; }
+    .provider-card { background:#0f172a; border-radius:12px; padding:16px; margin-bottom:12px; border:1px solid #334155; }
+    .provider-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; }
+    .provider-name { font-size:13px; font-weight:700; color:#f1f5f9; }
+    .provider-meta { font-size:11px; color:#64748b; margin-top:2px; }
+    .badge { font-size:10px; padding:2px 8px; border-radius:20px; font-weight:600; }
+    .badge-recommended { background:#6366f115; color:#6366f1; border:1px solid #6366f130; }
+    .badge-generous { background:#22c55e15; color:#22c55e; border:1px solid #22c55e30; }
+    .badge-limited { background:#f59e0b15; color:#f59e0b; border:1px solid #f59e0b30; }
+    .key-row { display:flex; gap:6px; align-items:center; }
+    .key-input { flex:1; background:#1e293b; border:1px solid #334155; border-radius:8px; padding:8px 10px; color:#e2e8f0; font-size:12px; font-family:monospace; }
+    .key-input:focus { outline:none; border-color:#6366f1; }
+    .key-input::placeholder { color:#475569; }
+    .btn { padding:8px 14px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; border:none; transition:all 0.2s; }
+    .btn-primary { background:#6366f1; color:white; }
+    .btn-primary:hover { background:#4f46e5; }
+    .btn-ghost { background:#334155; color:#94a3b8; }
+    .btn-ghost:hover { background:#475569; }
+    .btn-danger { background:#ef444415; color:#ef4444; border:1px solid #ef444430; }
+    .btn-danger:hover { background:#ef444430; }
+    .status-indicator { font-size:11px; margin-top:8px; font-weight:600; }
+    .status-active { color:#22c55e; }
+    .status-inactive { color:#475569; }
+    .provider-link { font-size:11px; color:#6366f1; text-decoration:none; }
+    .provider-link:hover { text-decoration:underline; }
+    .priority-flow { display:flex; align-items:center; gap:6px; margin-top:12px; font-size:11px; color:#64748b; flex-wrap:wrap; }
+    .priority-step { padding:3px 10px; background:#0f172a; border:1px solid #334155; border-radius:20px; }
+    .priority-arrow { color:#475569; }
+    .site-item { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #0f172a; }
+    .site-item:last-child { border-bottom:none; }
+    .site-name { font-size:12px; font-weight:600; color:#e2e8f0; }
+    .site-domain { font-size:10px; color:#64748b; }
+    .toggle { position:relative; width:36px; height:20px; }
+    .toggle input { opacity:0; width:0; height:0; }
+    .toggle-slider { position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background:#334155; border-radius:20px; transition:0.2s; }
+    .toggle-slider:before { position:absolute; content:""; height:14px; width:14px; left:3px; bottom:3px; background:#64748b; border-radius:50%; transition:0.2s; }
+    .toggle input:checked + .toggle-slider { background:#6366f1; }
+    .toggle input:checked + .toggle-slider:before { transform:translateX(16px); background:white; }
+    .add-site-row { display:flex; gap:6px; margin-top:12px; flex-wrap:wrap; }
+    .add-site-input { flex:1; min-width:120px; background:#0f172a; border:1px solid #334155; border-radius:8px; padding:8px 10px; color:#e2e8f0; font-size:12px; }
+    .add-site-input:focus { outline:none; border-color:#6366f1; }
+    .user-site-item { display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:#0f172a; border-radius:8px; margin-bottom:6px; }
+    .data-btn-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .success-msg { color:#22c55e; font-size:12px; margin-top:8px; display:none; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="page-header">
+      <svg width="36" height="36" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="obg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#6366f1"/><stop offset="100%" style="stop-color:#8b5cf6"/></linearGradient></defs>
+        <circle cx="64" cy="64" r="64" fill="url(#obg)"/>
+        <circle cx="58" cy="54" r="22" fill="none" stroke="white" stroke-width="7" opacity="0.95"/>
+        <line x1="74" y1="70" x2="92" y2="88" stroke="white" stroke-width="7" stroke-linecap="round" opacity="0.95"/>
+        <path d="M48 54 L55 61 L68 48" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div><div class="page-title">TrustLens Settings</div><div class="page-subtitle">Configure AI analysis, manage sites, and control your data</div></div>
+    </div>
+
+    <!-- AI KEYS SECTION -->
+    <div class="section">
+      <div class="section-title">🤖 AI Analysis API Keys</div>
+      <div class="section-subtitle">Enable AI-powered fake review detection and return reason analysis</div>
+      <div class="note-box">🆓 All AI providers below are <strong>100% free</strong> — no credit card required. Configure at least one to enable AI analysis. Your keys are stored locally on this device only and never sent to our servers.</div>
+
+      <!-- GROQ -->
+      <div class="provider-card">
+        <div class="provider-header">
+          <div>
+            <div class="provider-name">Groq <span class="badge badge-recommended">⭐ Recommended</span></div>
+            <div class="provider-meta">Llama 3.3 70B · 14,400 req/day free · Fastest inference</div>
+            <div style="margin-top:4px;"><a href="https://console.groq.com" target="_blank" class="provider-link">Get free key at console.groq.com →</a></div>
+          </div>
+          <span id="groq-status" class="status-indicator status-inactive">Not configured</span>
+        </div>
+        <div class="key-row">
+          <input type="password" id="groq-key" class="key-input" placeholder="gsk_...">
+          <button id="groq-show" class="btn btn-ghost">👁</button>
+          <button id="groq-save" class="btn btn-primary">Save</button>
+          <button id="groq-clear" class="btn btn-danger" style="display:none;">Clear</button>
+        </div>
+        <div id="groq-success" class="success-msg">✅ Groq key saved!</div>
+      </div>
+
+      <!-- GEMINI -->
+      <div class="provider-card">
+        <div class="provider-header">
+          <div>
+            <div class="provider-name">Google Gemini <span class="badge badge-generous">Generous free tier</span></div>
+            <div class="provider-meta">gemini-1.5-flash · 1,500 req/day free · 1M tokens/day</div>
+            <div style="margin-top:4px;"><a href="https://aistudio.google.com" target="_blank" class="provider-link">Get free key at aistudio.google.com →</a></div>
+          </div>
+          <span id="gemini-status" class="status-indicator status-inactive">Not configured</span>
+        </div>
+        <div class="key-row">
+          <input type="password" id="gemini-key" class="key-input" placeholder="AIza...">
+          <button id="gemini-show" class="btn btn-ghost">👁</button>
+          <button id="gemini-save" class="btn btn-primary">Save</button>
+          <button id="gemini-clear" class="btn btn-danger" style="display:none;">Clear</button>
+        </div>
+        <div id="gemini-success" class="success-msg">✅ Gemini key saved!</div>
+      </div>
+
+      <!-- GROK -->
+      <div class="provider-card">
+        <div class="provider-header">
+          <div>
+            <div class="provider-name">xAI Grok <span class="badge badge-limited">25 req/day free</span></div>
+            <div class="provider-meta">grok-beta · Results cached 24h to conserve quota</div>
+            <div style="margin-top:4px;"><a href="https://console.x.ai" target="_blank" class="provider-link">Get free key at console.x.ai →</a></div>
+          </div>
+          <span id="grok-status" class="status-indicator status-inactive">Not configured</span>
+        </div>
+        <div class="key-row">
+          <input type="password" id="grok-key" class="key-input" placeholder="xai-...">
+          <button id="grok-show" class="btn btn-ghost">👁</button>
+          <button id="grok-save" class="btn btn-primary">Save</button>
+          <button id="grok-clear" class="btn btn-danger" style="display:none;">Clear</button>
+        </div>
+        <div id="grok-success" class="success-msg">✅ xAI Grok key saved!</div>
+      </div>
+
+      <!-- PRIORITY FLOW -->
+      <div id="priority-flow" class="priority-flow" style="display:none;">
+        <span style="color:#64748b;font-size:11px;">Active priority:</span>
+        <span id="pf-groq" style="display:none;" class="priority-step">Groq</span>
+        <span id="pf-arrow1" style="display:none;" class="priority-arrow">→</span>
+        <span id="pf-gemini" style="display:none;" class="priority-step">Gemini</span>
+        <span id="pf-arrow2" style="display:none;" class="priority-arrow">→</span>
+        <span id="pf-grok" style="display:none;" class="priority-step">xAI Grok</span>
+      </div>
+    </div>
+
+    <!-- SUPPORTED SITES -->
+    <div class="section">
+      <div class="section-title">🌐 Supported Sites Manager</div>
+      <div class="section-subtitle">Toggle which platforms TrustLens activates on</div>
+      <div id="sites-list"></div>
+    </div>
+
+    <!-- USER-ADDED SITES -->
+    <div class="section">
+      <div class="section-title">➕ Custom Sites</div>
+      <div class="section-subtitle">Add domains not in the default list — uses generic scraping (schema.org data)</div>
+      <div class="add-site-row">
+        <input type="text" id="new-site-domain" class="add-site-input" placeholder="example.com">
+        <input type="text" id="new-site-name" class="add-site-input" placeholder="Site Name">
+        <button id="add-site-btn" class="btn btn-primary">Add</button>
+      </div>
+      <div id="user-sites-list" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- DATA MANAGEMENT -->
+    <div class="section">
+      <div class="section-title">🗄️ Data Management</div>
+      <div class="section-subtitle">Manage locally stored trust scores, price history, and saved sellers</div>
+      <div class="data-btn-row">
+        <button id="export-btn" class="btn btn-ghost">📤 Export Saved Sellers</button>
+        <button id="clear-history-btn" class="btn btn-ghost">🗑️ Clear Score History</button>
+        <button id="clear-price-btn" class="btn btn-ghost">🗑️ Clear Price History</button>
+        <button id="clear-sellers-btn" class="btn btn-danger">🗑️ Clear Saved Sellers</button>
+      </div>
+      <div id="data-msg" class="success-msg" style="margin-top:10px;"></div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="section">
+      <div class="section-title">ℹ️ About TrustLens</div>
+      <div style="font-size:12px;color:#94a3b8;line-height:1.7;">
+        <div><strong style="color:#e2e8f0;">Version</strong> 2.0.0</div>
+        <div><strong style="color:#e2e8f0;">Supported platforms</strong> 33 shopping sites</div>
+        <div><strong style="color:#e2e8f0;">New in v2.0</strong> Price history tracking, price manipulation detection, return reason analysis (Frequently Returned Item), cross-platform seller lookup via Google snippets, TrustLens branding & lens logo</div>
+        <div style="margin-top:8px;"><a href="https://trustlens-dashboard.vercel.app" target="_blank" style="color:#6366f1;">Open Dashboard →</a></div>
+      </div>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

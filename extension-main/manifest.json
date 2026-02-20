@@ -1,0 +1,119 @@
+{
+  "manifest_version": 3,
+  "name": "TrustLens",
+  "version": "2.0.0",
+  "description": "See through fake reviews. Real-time seller trust, price history, return analysis & cross-platform lookup.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "identity",
+    "scripting",
+    "tabs",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://*.amazon.in/*",
+    "https://*.amazon.com/*",
+    "https://*.amazon.co.uk/*",
+    "https://*.amazon.de/*",
+    "https://*.amazon.fr/*",
+    "https://*.amazon.ca/*",
+    "https://*.amazon.com.au/*",
+    "https://*.flipkart.com/*",
+    "https://*.myntra.com/*",
+    "https://*.meesho.com/*",
+    "https://*.snapdeal.com/*",
+    "https://*.ajio.com/*",
+    "https://*.nykaa.com/*",
+    "https://*.ebay.com/*",
+    "https://*.ebay.co.uk/*",
+    "https://*.walmart.com/*",
+    "https://*.etsy.com/*",
+    "https://*.bestbuy.com/*",
+    "https://*.target.com/*",
+    "https://*.newegg.com/*",
+    "https://*.shopee.com/*",
+    "https://*.lazada.com/*",
+    "https://*.aliexpress.com/*",
+    "https://*.temu.com/*",
+    "https://*.shein.com/*",
+    "https://*.noon.com/*",
+    "https://*.namshi.com/*",
+    "https://*.zalando.com/*",
+    "https://*.otto.de/*",
+    "https://*.cdiscount.com/*",
+    "https://*.rakuten.com/*",
+    "https://*.jd.com/*",
+    "https://*.indiamart.com/*",
+    "https://www.google.com/*",
+    "https://api.groq.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.x.ai/*",
+    "https://identitytoolkit.googleapis.com/*",
+    "https://*.firebaseio.com/*",
+    "https://firestore.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.amazon.in/*",
+        "https://*.amazon.com/*",
+        "https://*.amazon.co.uk/*",
+        "https://*.amazon.de/*",
+        "https://*.amazon.fr/*",
+        "https://*.amazon.ca/*",
+        "https://*.amazon.com.au/*",
+        "https://*.flipkart.com/*",
+        "https://*.myntra.com/*",
+        "https://*.meesho.com/*",
+        "https://*.snapdeal.com/*",
+        "https://*.ajio.com/*",
+        "https://*.nykaa.com/*",
+        "https://*.ebay.com/*",
+        "https://*.ebay.co.uk/*",
+        "https://*.walmart.com/*",
+        "https://*.etsy.com/*",
+        "https://*.bestbuy.com/*",
+        "https://*.target.com/*",
+        "https://*.newegg.com/*",
+        "https://*.shopee.com/*",
+        "https://*.lazada.com/*",
+        "https://*.aliexpress.com/*",
+        "https://*.temu.com/*",
+        "https://*.shein.com/*",
+        "https://*.noon.com/*",
+        "https://*.namshi.com/*",
+        "https://*.zalando.com/*",
+        "https://*.otto.de/*",
+        "https://*.cdiscount.com/*",
+        "https://*.rakuten.com/*",
+        "https://*.jd.com/*",
+        "https://*.indiamart.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "options_page": "options.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*", "popup.css"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon.svg",
+    "48": "icons/icon.svg",
+    "128": "icons/icon.svg"
+  }
+}
