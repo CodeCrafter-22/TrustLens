@@ -1,0 +1,11 @@
+{
+  "name": "trustlens",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix Landingpage run dev",
+    "dev:landing": "npm --prefix Landingpage run dev",
+    "dev:dashboard": "npm --prefix trust-dashboard run dev",
+    "install:all": "npm --prefix Landingpage install && npm --prefix trust-dashboard install"
+  }
+}
+
